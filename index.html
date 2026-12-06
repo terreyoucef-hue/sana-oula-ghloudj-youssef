@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>منصة السنة الأولى – غلوج يوسف</title>
+<meta name="description" content="منصة السنة الأولى ابتدائي: مستويات التحكم، كشوف فصلية رسمية، ملء صوتي، ومساعد ذكاء اصطناعي — من إعداد الأستاذ غلوج يوسف">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f1ea;--surface:#fffdf8;--surface2:#efe9dc;--text:#1f2937;--muted:#6b7280;--border:#e2dccb;--accent:#0f766e;--accent2:#b45309;--gold:#c9a227;--danger:#b91c1c;--ok:#15803d;--shadow:0 8px 30px rgba(31,41,55,.10);--radius:16px}
+[data-theme="dark"]{--bg:#111827;--surface:#1f2937;--surface2:#273449;--text:#f3f4f6;--muted:#9ca3af;--border:#374151;--accent:#2dd4bf;--accent2:#f59e0b;--gold:#eab308;--shadow:0 8px 30px rgba(0,0,0,.4)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
+button,input,select,textarea{font-family:inherit;font-size:1rem;color:var(--text)}
+button{cursor:pointer}
+svg.ic{width:20px;height:20px;flex:none;vertical-align:-4px}
+.hidden{display:none!important}
+.wrap{max-width:1180px;margin:0 auto;padding:0 14px}
+/* ---------- login ---------- */
+#loginScreen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(160deg,#0f766e 0%,#134e4a 55%,#78350f 130%)}
+.login-card{background:var(--surface);border-radius:22px;box-shadow:var(--shadow);max-width:460px;width:100%;padding:30px 26px;text-align:center}
+.login-card .logo{width:74px;height:74px;margin:0 auto 10px;border-radius:20px;background:linear-gradient(135deg,#0f766e,#b45309);display:flex;align-items:center;justify-content:center;color:#fff}
+.login-card h1{font-size:1.5rem;font-weight:900;color:var(--accent)}
+.login-card p.sub{color:var(--muted);font-size:.95rem;margin-bottom:18px}
+.login-card input{width:100%;padding:12px 14px;border:1.5px solid var(--border);border-radius:12px;background:var(--surface);margin-bottom:10px}
+.login-card input:focus{outline:2px solid var(--accent);border-color:var(--accent)}
+.tabs{display:flex;gap:8px;margin-bottom:14px}
+.tabs button{flex:1;padding:10px;border-radius:12px;border:1.5px solid var(--border);background:var(--surface2);font-weight:700}
+.tabs button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+/* ---------- app shell ---------- */
+header.top{position:sticky;top:0;z-index:50;background:var(--surface);border-bottom:2px solid var(--gold);box-shadow:var(--shadow)}
+.top-in{display:flex;align-items:center;gap:12px;padding:10px 14px;max-width:1180px;margin:0 auto;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.15rem;color:var(--accent)}
+.brand .logo{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#0f766e,#b45309);display:flex;align-items:center;justify-content:center;color:#fff}
+.top-actions{margin-inline-start:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.user-chip{font-size:.85rem;color:var(--muted);font-weight:700}
+nav.main{display:flex;gap:6px;overflow-x:auto;padding:8px 14px;max-width:1180px;margin:0 auto;scrollbar-width:thin}
+nav.main button{white-space:nowrap;padding:9px 14px;border-radius:999px;border:1.5px solid var(--border);background:var(--surface);font-weight:700;display:flex;gap:6px;align-items:center}
+nav.main button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+main{padding:18px 0 60px}
+section.page{display:none}
+section.page.active{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin-bottom:16px}
+.card h2{font-size:1.25rem;font-weight:900;color:var(--accent);display:flex;gap:8px;align-items:center;margin-bottom:6px}
+.card h3{font-size:1.05rem;font-weight:800;margin:12px 0 8px;display:flex;gap:6px;align-items:center}
+.card p.desc{color:var(--muted);font-size:.95rem;margin-bottom:12px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:12px;border:1.5px solid var(--accent);background:var(--accent);color:#fff;font-weight:700}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.warn{background:var(--accent2);border-color:var(--accent2)}
+.btn.danger{background:var(--danger);border-color:var(--danger)}
+.btn.small{padding:6px 10px;font-size:.9rem;border-radius:9px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.stat{background:linear-gradient(135deg,var(--surface),var(--surface2));border:1px solid var(--border);border-radius:var(--radius);padding:16px;text-align:center}
+.stat .num{font-size:2rem;font-weight:900;color:var(--accent);line-height:1.2}
+.stat .lbl{color:var(--muted);font-weight:700;font-size:.9rem}
+.badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.8rem;font-weight:800;background:var(--surface2);border:1px solid var(--border)}
+.badge.gold{background:#fef3c7;color:#92400e;border-color:#f59e0b}
+.badge.teal{background:#ccfbf1;color:#0f766e;border-color:#2dd4bf}
+.badge.red{background:#fee2e2;color:#991b1b;border-color:#fca5a5}
+input[type=text],input[type=date],input[type=number],input[type=password],select,textarea{width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:11px;background:var(--surface)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent)}
+label.f{display:block;font-weight:700;font-size:.9rem;margin:10px 0 4px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1;min-width:140px}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{border:1px solid var(--border);padding:8px 6px;text-align:center}
+th{background:var(--surface2);font-weight:800}
+td.name{text-align:right;font-weight:700}
+.lvl-btns{display:flex;gap:4px;justify-content:center}
+.lvl-btns button{width:34px;height:34px;border-radius:9px;border:1.5px solid var(--border);background:var(--surface);font-weight:900}
+.lvl-btns button.on-a{background:#065f46;color:#fff;border-color:#065f46}
+.lvl-btns button.on-b{background:#0e7490;color:#fff;border-color:#0e7490}
+.lvl-btns button.on-c{background:#b45309;color:#fff;border-color:#b45309}
+.lvl-btns button.on-d{background:#991b1b;color:#fff;border-color:#991b1b}
+.pill{font-weight:900;font-size:1.15rem;padding:2px 12px;border-radius:10px;color:#fff;display:inline-block}
+.pill.a{background:#065f46}.pill.b{background:#0e7490}.pill.c{background:#b45309}.pill.d{background:#991b1b}.pill.none{background:var(--muted)}
+.subj-head{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;border-bottom:2px solid var(--gold);padding-bottom:8px;margin-bottom:10px}
+.subj-head .para{color:var(--muted);font-size:.92rem}
+.range-line{font-size:.88rem;font-weight:700;color:var(--accent2);margin:6px 0}
+.ind-row{display:flex;gap:8px;align-items:center;padding:8px 4px;border-bottom:1px dashed var(--border)}
+.ind-row .txt{flex:1;text-align:right}
+.bar{height:12px;background:var(--surface2);border-radius:99px;overflow:hidden}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,#0f766e,#b45309)}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:12px 20px;border-radius:12px;z-index:200;font-weight:700;box-shadow:var(--shadow);max-width:92vw;text-align:center}
+.note-card{background:#fffbeb;border:1px solid #fcd34d;border-radius:12px;padding:12px;margin-bottom:8px}
+[data-theme="dark"] .note-card{background:#422006;border-color:#92400e}
+.kbd{background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:1px 7px;font-weight:800}
+.mic-live{color:var(--danger);font-weight:900;animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.4}}
+.diag{font-size:.9rem}
+.diag li{margin:4px 0;list-style:none}
+footer.app{border-top:2px solid var(--gold);padding:22px 14px;text-align:center;color:var(--muted);font-weight:700;background:var(--surface)}
+/* ---------- official report ---------- */
+.report{font-family:'Cairo',sans-serif;background:#fff;color:#000;direction:rtl;text-align:center;padding:10mm 8mm}
+.report h4{font-size:15pt;font-weight:900;line-height:1.5}
+.report .r-title{font-size:17pt;font-weight:900;margin:6px 0;border:2px solid #000;display:inline-block;padding:2px 26px}
+.report .r-meta{display:flex;flex-wrap:wrap;gap:4px 22px;justify-content:flex-start;text-align:right;font-size:11.5pt;font-weight:700;margin:8px 0}
+.report table{width:100%;border-collapse:collapse;font-size:11pt}
+.report th,.report td{border:1.5px solid #000;padding:6px 5px}
+.report th{background:#eee}
+.report td.para{text-align:right;font-size:10.5pt}
+.report .mark{font-size:14pt;font-weight:900}
+.report .r-foot{text-align:right;font-weight:700;margin-top:10px;font-size:11pt;line-height:2}
+.report .r-rows{display:flex;justify-content:space-between;font-weight:700;margin-top:8px;font-size:11pt}
+@media(max-width:640px){.ind-row{flex-wrap:wrap}.lvl-btns{width:100%}}
+/* ---------- print ---------- */
+#printArea{display:none}
+@media print{
+  body{background:#fff}
+  body *{visibility:hidden}
+  #printArea,#printArea *{visibility:visible}
+  #printArea{display:block;position:absolute;inset:0;width:100%}
+  .report{page-break-after:always}
+  .report:last-child{page-break-after:auto}
+  .report.a5{width:148mm;min-height:200mm}
+  @page{size:A4 portrait;margin:8mm}
+  body.a5print @page{size:148mm 210mm;margin:6mm}
+}
+</style>
+</head>
+<body>
+<div id="loginScreen">
+  <div class="login-card">
+    <div class="logo"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg></div>
+    <h1>منصة السنة الأولى</h1>
+    <p class="sub">الأستاذ غلوج يوسف — ناظر التعليم الابتدائي<br>مدرسة 08 ماي 45 — أولاد رشاش، ولاية خنشلة</p>
+    <div class="tabs"><button id="tabLogin" class="active" onclick="switchAuth('login')">تسجيل الدخول</button><button id="tabReg" onclick="switchAuth('reg')">إنشاء حساب</button></div>
+    <div id="authLogin">
+      <input type="text" id="liUser" placeholder="اسم المستخدم" autocomplete="username">
+      <input type="password" id="liPass" placeholder="كلمة المرور" autocomplete="current-password">
+      <button class="btn" style="width:100%;justify-content:center" onclick="doLogin()">دخول</button>
+      <button class="btn ghost" style="width:100%;justify-content:center;margin-top:8px" onclick="guestLogin()">دخول كضيف (اطّلاع فقط)</button>
+    </div>
+    <div id="authReg" class="hidden">
+      <input type="text" id="rgUser" placeholder="اختر اسم مستخدم" autocomplete="username">
+      <input type="password" id="rgPass" placeholder="اختر كلمة مرور" autocomplete="new-password">
+      <button class="btn" style="width:100%;justify-content:center" onclick="doRegister()">إنشاء الحساب</button>
+      <p class="sub" style="margin-top:10px">الحسابات محفوظة على هذا الجهاز فقط. أول حساب يُنشأ يصبح حساب الإشراف على المنصة.</p>
+    </div>
+    <p id="authMsg" style="color:var(--danger);font-weight:700;margin-top:10px"></p>
+  </div>
+</div>
+
+<div id="app" class="hidden">
+<header class="top">
+  <div class="top-in">
+    <div class="brand"><span class="logo"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg></span> منصة السنة الأولى <span class="badge gold">السنة الأولى ابتدائي</span></div>
+    <div class="top-actions">
+      <span class="user-chip" id="userChip"></span>
+      <button class="btn ghost small" id="themeBtn" onclick="toggleTheme()" title="وضع نهاري / ليلي">الوضع الليلي</button>
+      <button class="btn ghost small" onclick="logout()">خروج</button>
+    </div>
+  </div>
+  <nav class="main" id="mainNav"></nav>
+</header>
+<main class="wrap" id="main"></main>
+<footer class="app">من إعداد الأستاذ غلوج يوسف ناظر التعليم الابتدائي مدرسة 08 ماي 45 أولاد رشاش ولاية خنشلة جميع الحقوق محفوظة 2026</footer>
+</div>
+<div id="printArea"></div>
+<div id="toast" class="toast hidden"></div>
+<script>
+"use strict";
+/* ================= أدوات وأيقونات ================= */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const ICONS={
+ dashboard:'<rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/>',
+ users:'<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+ levels:'<path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/>',
+ bank:'<path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/>',
+ file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/>',
+ mic:'<path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v4"/>',
+ spark:'<path d="M12 3v3m0 12v3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1M3 12h3m12 0h3M5.6 18.4l2.1-2.1m8.6-8.6 2.1-2.1"/><circle cx="12" cy="12" r="3"/>',
+ settings:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>',
+ printer:'<path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>',
+ search:'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',
+ trash:'<path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/>',
+ edit:'<path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>',
+ download:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/>',
+ refresh:'<path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/>',
+ key:'<circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/>',
+ check:'<path d="M20 6 9 17l-5-5"/>',
+ activity:'<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',
+ book:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>'
+};
+const ic=(n,s=20)=>`<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[n]||''}</svg>`;
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.remove('hidden');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.add('hidden'),3200)}
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=> 'id'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+</script>
+<script>
+"use strict";
+/* ================= البيانات الرسمية — السنة الأولى ================= */
+const LEVELS=['أ','ب','ج','د'];
+const LEVEL_NAMES={أ:'تحكم أقصى',ب:'تحكم مقبول',ج:'تحكم جزئي',د:'تحكم أدنى'};
+const LEVEL_VAL={أ:4,ب:3,ج:2,د:1};
+const TERMS=[1,2,3];
+const TERM_NAMES={1:'الفصل الأول',2:'الفصل الثاني',3:'الفصل الثالث'};
+/* النطاقات: [min,max] أو null عند عدم وجوده */
+function rangesFor(n,preset){
+  if(preset) return preset;
+  if(n>=5) return {a:[n-1,n],b:[Math.ceil(n*.55),n-2],c:[Math.ceil(n*.30),Math.ceil(n*.55)-1],d:[0,Math.ceil(n*.30)-1]};
+  if(n===4) return {a:[4,4],b:[3,3],c:[2,2],d:[0,1]};
+  if(n===3) return {a:[3,3],b:[2,2],c:[1,1],d:[0,0]};
+  if(n===2) return {a:[2,2],b:[1,1],c:null,d:[0,0]};
+  return {a:[1,1],b:null,c:null,d:[0,0]};
+}
+function rangeText(r){
+  const f=x=>x?('['+x[0]+(x[0]===x[1]?'':'–'+x[1])+']'):'—';
+  return 'أقصى '+f(r.a)+' • مقبول '+f(r.b)+' • جزئي '+f(r.c)+' • محدود '+f(r.d);
+}
+function levelFromCount(count,r){
+  if(r.a&&count>=r.a[0]&&count<=r.a[1])return 'أ';
+  if(r.b&&count>=r.b[0]&&count<=r.b[1])return 'ب';
+  if(r.c&&count>=r.c[0]&&count<=r.c[1])return 'ج';
+  return 'د';
+}
+const OFFICIAL={
+1:{
+ ar:{name:'اللغة العربية',para:'يدرك المعنى العام للخطاب، ويتواصل بتراكيب ومفردات قريبة من النسق اليومي، ويقرأ قراءة إجمالية، ويدرك حدود الكلمات، وينطق الأصوات والمقاطع الصوتية نطقًا صحيحًا، ويرسمها.',ind:['يفهم موضوع خطاب شفهي بسيط.','يستجيب لتعليمات شفوية بسيطة.','يعبّر شفهيًا عن فكرة بجملة مفيدة.','يستعمل مفردات مألوفة في تواصله اليومي.','يقرأ جملة بسيطة قراءة إجمالية.','يميّز الكلمات المكوّنة لجملة مسموعة أو مكتوبة.','يميّز الأصوات المكوّنة لكلمة مسموعة.','ينطق الأصوات والمقاطع الصوتية نطقًا سليمًا.','يرسم الحروف أو الرموز الكتابية المستهدفة رسمًا صحيحًا.'],ranges:{a:[8,9],b:[5,7],c:[3,4],d:[0,2]},badge:'مقترح مؤشرات — الفصل 01 (ملحق المفتشية)'},
+ math:{name:'الرياضيات',para:'يقرأ الأعداد الأصغر من 20 ويكتبها ويقارنها ويرتّبها ويشكّل مجموعات، ويميز العدد الزوجي والفردي، ويحدد المواقع، ويستعمل المرسومة، ويقارن الأطوال، ويستخرج معلومات من جدول.',ind:['يقرأ الأعداد من 0 إلى 19 قراءة صحيحة.','يكتب الأعداد من 0 إلى 19 كتابة صحيحة.','يقارن بين عددين باستعمال الرموز أو التعبير المناسب.','يرتّب مجموعة من الأعداد ترتيبًا تصاعديًا أو تنازليًا.','يشكّل مجموعات وفق عدد محدد من العناصر.','يميّز العدد الزوجي من العدد الفردي.','يحدد موقع عنصر بالنسبة إلى عناصر أخرى.','يستعمل المرسومة في وضعية رياضية مناسبة.','يقارن بين طول شيئين باستعمال ألفاظ المقارنة المناسبة.','يستخرج معلومة بسيطة من جدول.'],ranges:{a:[9,10],b:[6,8],c:[4,5],d:[0,3]},badge:'مقترح مؤشرات — الفصل 01 (ملحق المفتشية)'},
+ isl:{name:'التربية الإسلامية',para:'يستظهر سور الفاتحة والناس والإخلاص وحديث الصدق، ويوظّف البسملة والحمدلة، ويبرّ طاعة الوالدين في سلوكه اليومي.',ind:['يتلو سورة الفاتحة تلاوة سليمة.','يتلو سورة الناس تلاوة سليمة.','يتلو سورة الإخلاص تلاوة سليمة.','يستظهر حديث الصدق.','يبدأ أعماله المناسبة بالبسملة.','يحمد الله في المواقف المناسبة.','يستجيب لتوجيهات والديه باحترام.'],ranges:{a:[6,7],b:[4,5],c:[2,3],d:[0,1]},badge:'مقترح مؤشرات — الفصل 01 (ملحق المفتشية)'},
+ mus:{name:'التربية الموسيقية',para:'يميّز أصوات البيئة المحيطة به، ويحفظ المقطع الأول من النشيد الوطني.',ind:['يتعرّف على أصوات مألوفة من بيئته المحيطة.','يميّز بين أصوات مختلفة عند سماعها.','يتعرّف على لحن النشيد الوطني.','يؤدّي المقطع الأول من النشيد الوطني أداءً صحيحًا.'],ranges:{a:[4,4],b:[3,3],c:[2,2],d:[0,1]},badge:'مقترح مؤشرات — الفصل 01 (ملحق المفتشية)'},
+ art:{name:'التربية التشكيلية',para:'يوظّف أنواع الخطوط وخصائص الخامات وتقنيات تشكيلها وتزيينها.',ind:['يميّز بين أنواع الخطوط المختلفة.','يرسم خطوطًا متنوعة وفق المطلوب.','يتعرّف على خصائص خامات تشكيلية مختلفة.','يوظّف خامة مناسبة لإنجاز عمل تشكيلي.','يشكّل الخامات باستعمال تقنية مناسبة.','يزيّن إنتاجه التشكيلي بطريقة مناسبة.'],ranges:{a:[5,6],b:[3,4],c:[2,2],d:[0,1]},badge:'مقترح مؤشرات — الفصل 01 (ملحق المفتشية)'},
+ pe:{name:'التربية البدنية والرياضية',para:'يتقن وضعيات وهيئات طبيعة مرتبطة بحصته المباشر.',ind:['يتقن الوضعيات الطبيعية المرتبطة بحصته المباشرة.','يتقن الهيئات الطبيعية المرتبطة بحصته المباشرة.'],ranges:null,badge:'من فقرة الكفاءات الرسمية (منشور 531)'}
+},
+2:{
+ ar:{name:'اللغة العربية',para:'يفهم المعنى العام للخطاب ومعاني المفردات، ويتواصل بتراكيب ومفردات قريبة من النسق اليومي، ويتحكم في مهارات الوعي الصوتي والخطي، ويرسم الحروف ويميز بين أصواتها.',ind:['يفهم المعنى العام للخطاب ومعاني المفردات.','يتواصل بتراكيب ومفردات قريبة من النسق اليومي.','يتحكم في مهارات الوعي الصوتي والخطي.','يرسم الحروف ويميز بين أصواتها.'],ranges:null,badge:'مؤشرات الفصل 2 — من فقرات الكفاءات الرسمية (منشور 531)'},
+ math:{name:'الرياضيات',para:'يقرأ الأعداد الأصغر من 70 ويركبها ويفككها، ويجري عمليات جمع وطرح بسيطة ويميز وضعياتها، ويتعرف على الاستقامة والمجسمات، ويمثل أحداثًا ويستخرج معلومات من جدول.',ind:['يقرأ الأعداد الأصغر من 70 ويركبها ويفككها.','يجري عمليات جمع وطرح بسيطة ويميز وضعياتها.','يتعرف على الاستقامة والمجسمات.','يمثل أحداثًا ويستخرج معلومات من جدول.'],ranges:null,badge:'مؤشرات الفصل 2 — من فقرات الكفاءات الرسمية (منشور 531)'},
+ isl:{name:'التربية الإسلامية',para:'يستظهر آية الاستئذان وسورة الفلق، ويعتني بطهارة جسمه وثوبه والمكان الذي يوجد فيه، ويرفق بالحيوان ويبعد الأذى عن الطريق.',ind:['يستظهر آية الاستئذان وسورة الفلق.','يعتني بطهارة جسمه وثوبه والمكان الذي يوجد فيه.','يرفق بالحيوان ويبعد الأذى عن الطريق.'],ranges:null,badge:'مؤشرات الفصل 2 — من فقرات الكفاءات الرسمية (منشور 531)'},
+ mus:{name:'التربية الموسيقية',para:'يميز بين الأصوات من حيث الكلام والغناء والحدة والغلظة، والطول والقصر، والصعود والنزول، والتكرار، ويؤدي الأناشيد المقررة.',ind:['يميز بين الأصوات من حيث الكلام والغناء والحدة والغلظة والطول والقصر والصعود والنزول والتكرار.','يؤدي الأناشيد المقررة.'],ranges:null,badge:'مؤشرات الفصل 2 — من فقرات الكفاءات الرسمية (منشور 531)'},
+ art:{name:'التربية التشكيلية',para:'يوظف خصائص الخامات الطبيعية في عجنها والضغط عليها وتحويلها عند التشكيل.',ind:['يوظف خصائص الخامات الطبيعية في عجنها والضغط عليها وتحويلها عند التشكيل.'],ranges:null,badge:'مؤشرات الفصل 2 — من فقرات الكفاءات الرسمية (منشور 531)'},
+ pe:{name:'التربية البدنية والرياضية',para:'ينفذ حركات قاعدية تقوم على التكامل الحركي لأعضاء جسمه.',ind:['ينفذ حركات قاعدية تقوم على التكامل الحركي لأعضاء جسمه.'],ranges:null,badge:'مؤشرات الفصل 2 — من فقرات الكفاءات الرسمية (منشور 531)'}
+},
+3:{
+ ar:{name:'اللغة العربية',para:'يفهم المعنى العام للخطاب، ويدرك معاني الكلمات ودلالاتها، ويتواصل بلغة بسيطة تجمع بين النسق الفصيح وبعض الاستعمال اليومي، ويفكك الرموز ويقرأ نصوصًا بسيطة، ويرسم كلمات وجملًا بسيطة.',ind:['يفهم المعنى العام للخطاب.','يدرك معاني الكلمات ودلالاتها.','يتواصل بلغة بسيطة تجمع بين النسق الفصيح وبعض الاستعمال اليومي.','يفكك الرموز ويقرأ نصوصًا بسيطة.','يرسم كلمات وجملًا بسيطة.'],ranges:null,badge:'مؤشرات الفصل 3 — من فقرات الكفاءات الرسمية (منشور 531)'},
+ math:{name:'الرياضيات',para:'يقرأ الأعداد الأصغر من 100 ويكتبها ويمثلها ويحصرها، وينجز عمليات جمع دون احتفاظ، ويصف أشكالًا هندسية ويرسمها، ويقرأ الساعة ويستعمل الرزنامة، ويوظف معلومات جدول لحل مشكل.',ind:['يقرأ الأعداد الأصغر من 100 ويكتبها ويمثلها ويحصرها.','ينجز عمليات جمع دون احتفاظ.','يصف أشكالًا هندسية ويرسمها.','يقرأ الساعة ويستعمل الرزنامة.','يوظف معلومات جدول لحل مشكل.'],ranges:null,badge:'مؤشرات الفصل 3 — من فقرات الكفاءات الرسمية (منشور 531)'},
+ isl:{name:'التربية الإسلامية',para:'يستظهر آية النجاة وصورتي الكوثر والنصر، ويردد الشهادتين، ويدرك الصلوات الخمس، ويلتزم بآداب الأكل والنوم.',ind:['يستظهر آية النجاة وصورتي الكوثر والنصر.','يردد الشهادتين.','يدرك الصلوات الخمس.','يلتزم بآداب الأكل والنوم.'],ranges:null,badge:'مؤشرات الفصل 3 — من فقرات الكفاءات الرسمية (منشور 531)'},
+ mus:{name:'التربية الموسيقية',para:'يميز أنواع الأصوات وخصائصها، ويتعرف على عائلات الآلات الموسيقية وأصواتها، ويؤدي الأناشيد المقررة.',ind:['يميز أنواع الأصوات وخصائصها.','يتعرف على عائلات الآلات الموسيقية وأصواتها.','يؤدي الأناشيد المقررة.'],ranges:null,badge:'مؤشرات الفصل 3 — من فقرات الكفاءات الرسمية (منشور 531)'},
+ art:{name:'التربية التشكيلية',para:'يوظف خصائص الخامات الاصطناعية في قصها ولصقها والضغط عليها وتجويدها عند التشكيل.',ind:['يوظف خصائص الخامات الاصطناعية في قصها ولصقها والضغط عليها وتجويدها عند التشكيل.'],ranges:null,badge:'مؤشرات الفصل 3 — من فقرات الكفاءات الرسمية (منشور 531)'},
+ pe:{name:'التربية البدنية والرياضية',para:'يحدد فضاء الممارسة ويستعمله.',ind:['يحدد فضاء الممارسة ويستعمله.'],ranges:null,badge:'مؤشرات الفصل 3 — من فقرات الكفاءات الرسمية (منشور 531)'}
+}};
+const SUBJECT_KEYS=['ar','math','isl','mus','art','pe'];
+const METHOD_NOTES=[
+ 'التمييز بين المؤشر والنشاط التعليمي — المؤشر يصف ما ينبغي أن ينجزه المتعلم، وليس ما يطلبه المعلم منه أثناء الحصة. مثال: النشاط: يطلب المعلم من المتعلم ترتيب بطاقات الأعداد. المؤشر: يرتّب ثلاثة أعداد أو أكثر ترتيبًا تصاعديًا.',
+ 'مراعاة قابلية المؤشر للقياس — ينبغي أن يكون بالإمكان الحكم على تحقق المؤشر من خلال أداء المتعلم، لا من خلال الانطباع العام عنه.',
+ 'عدم الخلط بين عدم التمكّن وعدم إتاحة فرصة التعلم — لا يصح الحكم على متعلم بأنه غير متحكم في مؤشر لم تتح له فرصة إظهار أدائه فيه.'
+];
+const NOTE_SUGGESTIONS={أ:'ممتاز، تحكم أقصى في الكفاءات المستهدفة. واصل على هذا المستوى.',ب:'جيد، تحكم مقبول. يحتاج إلى مزيد من التدريب لتعزيز التحكم.',ج:'تحكم جزئي. يحتاج إلى دعم ومعالجة بيداغوجية موجهة.',د:'تحكم أدنى. يحتاج إلى معالجة بيداغوجية مكثفة ومتابعة خاصة.'};
+/* ================= التخزين ================= */
+const LS_KEY='sanaOulaY1.v1', LS_ACCOUNTS='sanaOulaY1.accounts', LS_SESSION='sanaOulaY1.session', LS_GEMINI='sanaOulaY1.geminiKey';
+function demoData(){return {
+ school:{wilaya:'خنشلة',school:'08 ماي 45 – أولاد رشاش',year:'2026/2027',teacherAr:'',teacherPe:''},
+ groups:[{id:'g1',name:'السنة الأولى 1'},{id:'g2',name:'السنة الأولى 2'}],
+ pupils:[
+  {id:'p1',group:'g1',last:'بن أحمد (مثال)',first:'أمينة (مثال)',birth:'2019-05-12',birthPlace:'أولاد رشاش (مثال)',nid:'20190001 (مثال)',absences:{1:0,2:0,3:0}},
+  {id:'p2',group:'g1',last:'حمداني (مثال)',first:'يوسف (مثال)',birth:'2019-08-03',birthPlace:'أولاد رشاش (مثال)',nid:'20190002 (مثال)',absences:{1:1,2:0,3:0}},
+  {id:'p3',group:'g2',last:'بوعزيز (مثال)',first:'سارة (مثال)',birth:'2019-11-20',birthPlace:'خنشلة (مثال)',nid:'20190003 (مثال)',absences:{1:0,2:2,3:0}}
+ ],
+ evals:{}, /* evals[pupilId][term][subjectKey] = {ind:{i:level}, override:null|level, note:''} */
+ indicators:JSON.parse(JSON.stringify(OFFICIAL)),
+ selected:{term:1,group:'g1',pupil:'p1'},
+ print:{size:'A4',twoPerPage:false},
+ migrated:false
+};}
+let DB=loadDB();
+function loadDB(){try{const r=localStorage.getItem(LS_KEY);if(r){const d=JSON.parse(r);if(d&&d.pupils)return d}}catch(e){}return demoData()}
+function save(){try{localStorage.setItem(LS_KEY,JSON.stringify(DB));const el=$('#saveState');if(el)el.textContent='تم الحفظ تلقائيًا • '+new Date().toLocaleTimeString('ar-DZ')}catch(e){toast('تعذر الحفظ: مساحة التخزين ممتلئة')}}
+function getIndicators(term,key){return DB.indicators[term][key]}
+function getRanges(term,key){const s=getIndicators(term,key);return s.ranges||rangesFor(s.ind.length)}
+function pupilById(id){return DB.pupils.find(p=>p.id===id)}
+function groupName(id){const g=DB.groups.find(g=>g.id===id);return g?g.name:'—'}
+function getEval(pid,term,key){DB.evals[pid]=DB.evals[pid]||{};DB.evals[pid][term]=DB.evals[pid][term]||{};DB.evals[pid][term][key]=DB.evals[pid][term][key]||{ind:{},override:null,note:''};return DB.evals[pid][term][key]}
+function autoLevel(pid,term,key){
+  const s=getIndicators(term,key),ev=getEval(pid,term,key);
+  const vals=s.ind.map((_,i)=>ev.ind[i]).filter(Boolean);
+  if(!vals.length)return null;
+  const avg=vals.reduce((a,v)=>a+LEVEL_VAL[v],0)/vals.length;
+  return avg>=3.5?'أ':avg>=2.5?'ب':avg>=1.5?'ج':'د';
+}
+function achievedCount(pid,term,key){
+  const s=getIndicators(term,key),ev=getEval(pid,term,key);
+  return s.ind.filter((_,i)=>ev.ind[i]==='أ'||ev.ind[i]==='ب').length;
+}
+function finalLevel(pid,term,key){const ev=getEval(pid,term,key);return ev.override||autoLevel(pid,term,key)}
+function subjectFilled(pid,term,key){const s=getIndicators(term,key),ev=getEval(pid,term,key);return s.ind.some((_,i)=>ev.ind[i])}
+</script>
+<script>
+"use strict";
+/* ================= الحسابات والدخول ================= */
+let SESSION=null; /* {user, guest, isFirst} */
+function getAccounts(){try{return JSON.parse(localStorage.getItem(LS_ACCOUNTS)||'[]')}catch(e){return[]}}
+function saveAccounts(a){localStorage.setItem(LS_ACCOUNTS,JSON.stringify(a))}
+function hash(s){let h=0;for(let i=0;i<s.length;i++){h=(h*31+s.charCodeAt(i))>>>0}return 'h'+h.toString(36)}
+function switchAuth(m){
+  $('#tabLogin').classList.toggle('active',m==='login');$('#tabReg').classList.toggle('active',m==='reg');
+  $('#authLogin').classList.toggle('hidden',m!=='login');$('#authReg').classList.toggle('hidden',m!=='reg');
+  $('#authMsg').textContent='';
+}
+function doRegister(){
+  const u=$('#rgUser').value.trim(),p=$('#rgPass').value;
+  if(u.length<3||p.length<4){$('#authMsg').textContent='اسم المستخدم 3 أحرف على الأقل وكلمة المرور 4 أحرف على الأقل.';return}
+  const acc=getAccounts();
+  if(acc.some(a=>a.user===u)){$('#authMsg').textContent='اسم المستخدم موجود مسبقًا.';return}
+  const isFirst=acc.length===0;
+  acc.push({user:u,pass:hash(p),isFirst,created:Date.now()});
+  saveAccounts(acc);
+  startSession({user:u,guest:false,isFirst});
+  toast(isFirst?'تم إنشاء حساب الإشراف على المنصة.':'تم إنشاء الحساب بنجاح.');
+}
+function doLogin(){
+  const u=$('#liUser').value.trim(),p=$('#liPass').value;
+  const a=getAccounts().find(a=>a.user===u&&a.pass===hash(p));
+  if(!a){$('#authMsg').textContent='بيانات الدخول غير صحيحة.';return}
+  startSession({user:u,guest:false,isFirst:!!a.isFirst});
+}
+function guestLogin(){startSession({user:'ضيف',guest:true,isFirst:false})}
+function startSession(s){SESSION=s;localStorage.setItem(LS_SESSION,JSON.stringify(s));$('#loginScreen').classList.add('hidden');$('#app').classList.remove('hidden');buildNav();showPage('dashboard');updateUserChip()}
+function logout(){SESSION=null;localStorage.removeItem(LS_SESSION);$('#app').classList.add('hidden');$('#loginScreen').classList.remove('hidden')}
+function updateUserChip(){$('#userChip').textContent=SESSION?('المستخدم: '+SESSION.user+(SESSION.isFirst?' • حساب الإشراف':SESSION.guest?' • ضيف':'')) : ''}
+function guardEdit(){
+  if(SESSION&&SESSION.guest){toast('الدخول كضيف للاطّلاع فقط — أنشئ حسابًا للتعديل.');return false}
+  return true;
+}
+/* ================= التنقل والصفحات ================= */
+const PAGES=[
+ {id:'dashboard',t:'لوحة القيادة',icon:'dashboard'},
+ {id:'pupils',t:'التلاميذ والأفواج',icon:'users'},
+ {id:'levels',t:'مستويات التحكم',icon:'levels'},
+ {id:'bank',t:'بنك الكشوف الفصلية',icon:'bank'},
+ {id:'report',t:'الكشف الرسمي',icon:'file'},
+ {id:'voice',t:'الملء الصوتي وتشخيص الصوت',icon:'mic'},
+ {id:'ai',t:'مساعد Gemini',icon:'spark'},
+ {id:'settings',t:'الإعدادات والنسخ الاحتياطي',icon:'settings'}
+];
+function buildNav(){$('#mainNav').innerHTML=PAGES.map(p=>`<button data-page="${p.id}" onclick="showPage('${p.id}')">${ic(p.icon)} ${p.t}</button>`).join('')}
+function showPage(id){
+  $$('#mainNav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+  const render={dashboard:renderDashboard,pupils:renderPupils,levels:renderLevels,bank:renderBank,report:renderReportPage,voice:renderVoice,ai:renderAI,settings:renderSettings}[id];
+  $('#main').innerHTML='<section class="page active" id="page-'+id+'"></section>';
+  render($('#page-'+id));
+  window.scrollTo({top:0});
+}
+function toggleTheme(){
+  const d=document.documentElement;
+  const dark=d.getAttribute('data-theme')==='dark';
+  d.setAttribute('data-theme',dark?'light':'dark');
+  localStorage.setItem('sanaOulaY1.theme',dark?'light':'dark');
+  $('#themeBtn').textContent=dark?'الوضع الليلي':'الوضع النهاري';
+}
+function termTabs(cur,onchg){
+  return `<div class="row" role="tablist">${TERMS.map(t=>`<button class="btn ${t===cur?'':'ghost'}" onclick="${onchg}(${t})">${TERM_NAMES[t]}</button>`).join('')}</div>`;
+}
+function pupilSelectHTML(selId,onchg){
+  const g=DB.selected.group;
+  const list=DB.pupils.filter(p=>p.group===g);
+  return `<select id="${selId}" onchange="${onchg}(this.value)">${list.map(p=>`<option value="${p.id}" ${p.id===DB.selected.pupil?'selected':''}>${esc(p.last)} ${esc(p.first)}</option>`).join('')||'<option value="">— لا تلاميذ في هذا الفوج —</option>'}</select>`;
+}
+/* ================= لوحة القيادة ================= */
+function renderDashboard(el){
+  const total=DB.pupils.length;
+  let filled=0,totalInd=0;const dist={أ:0,ب:0,ج:0,د:0};
+  DB.pupils.forEach(p=>TERMS.forEach(t=>SUBJECT_KEYS.forEach(k=>{
+    const s=getIndicators(t,k);totalInd+=s.ind.length;
+    const ev=getEval(p.id,t,k);
+    s.ind.forEach((_,i)=>{if(ev.ind[i]){filled++;}});
+    const f=finalLevel(p.id,t,k);if(f)dist[f]++;
+  })));
+  const pct=totalInd?Math.round(filled/totalInd*100):0;
+  const t=DB.selected.term;
+  const termFilled=DB.pupils.filter(p=>SUBJECT_KEYS.some(k=>subjectFilled(p.id,t,k))).length;
+  el.innerHTML=`
+  <div class="card"><h2>${ic('dashboard')} لوحة القيادة — السنة الأولى ابتدائي</h2>
+  <p class="desc">السنة الدراسية ${esc(DB.school.year)} • ${esc(DB.school.school)} — ولاية ${esc(DB.school.wilaya)} • <span id="saveState">الحفظ التلقائي مفعّل</span></p>
+  <div class="grid g3">
+    <div class="stat"><div class="num">${total}</div><div class="lbl">تلميذ(ة)</div></div>
+    <div class="stat"><div class="num">${DB.groups.length}</div><div class="lbl">فوج تربوي</div></div>
+    <div class="stat"><div class="num">${pct}%</div><div class="lbl">المؤشرات المقيَّمة (${filled}/${totalInd})</div></div>
+    <div class="stat"><div class="num">${termFilled}</div><div class="lbl">تلاميذ بدأ تقييمهم في ${TERM_NAMES[t]}</div></div>
+  </div>
+  <h3>${ic('activity')} توزيع التقديرات النهائية (كل الفصول والمواد)</h3>
+  ${LEVELS.map(l=>{const n=dist[l];const all=dist.أ+dist.ب+dist.ج+dist.د||1;return `<div class="row" style="margin:6px 0"><span style="min-width:110px;font-weight:800">${l} — ${LEVEL_NAMES[l]}</span><div class="bar" style="flex:1"><i style="width:${Math.round(n/all*100)}%"></i></div><b>${n}</b></div>`}).join('')}
+  <div class="row" style="margin-top:14px">
+    <button class="btn" onclick="showPage('levels')">${ic('levels')} متابعة ملء المؤشرات</button>
+    <button class="btn ghost" onclick="showPage('bank')">${ic('bank')} بنك الكشوف الفصلية</button>
+    <button class="btn ghost" onclick="showPage('voice')">${ic('mic')} الملء الصوتي</button>
+  </div></div>
+  <div class="card"><h2>${ic('book')} ملاحظات منهجية من الملحق الرسمي</h2>
+  ${METHOD_NOTES.map((n,i)=>`<div class="note-card"><b>${i+1}.</b> ${esc(n)}</div>`).join('')}
+  <p class="desc">مؤشرات الفصل الأول منقولة حرفيًا من ملحق «مقترح مؤشرات لمستويات التحكم — الفصل 01» (مفتشية التعليم الابتدائي، منطقة تبهارت 07). مؤشرات الفصلين الثاني والثالث مقسّمة من فقرات الكفاءات الرسمية (منشور 531).</p></div>`;
+}
+/* ================= التلاميذ والأفواج ================= */
+function renderPupils(el){
+  el.innerHTML=`
+  <div class="card"><h2>${ic('users')} التلاميذ والأفواج — السنة الأولى فقط</h2>
+  <p class="desc">أضف الأفواج والتلاميذ. البيانات التجريبية موسومة «(مثال)» — احذفها عند إدخال بياناتك الحقيقية.</p>
+  <div class="row">
+    <div><label class="f">فوج جديد</label><div class="row"><input type="text" id="newGroup" placeholder="مثال: السنة الأولى 3"><button class="btn" onclick="addGroup()">${ic('plus')} إضافة فوج</button></div></div>
+    <div><label class="f">السنة الدراسية</label><input type="text" id="schoolYear" value="${esc(DB.school.year)}" onchange="DB.school.year=this.value;save();toast('تم الحفظ')"></div>
+  </div>
+  <h3>الأفواج</h3>
+  <div class="row">${DB.groups.map(g=>`<span class="badge teal" style="font-size:1rem;padding:8px 14px">${esc(g.name)} (${DB.pupils.filter(p=>p.group===g.id).length}) ${guardBtn(`<button class="btn danger small" onclick="delGroup('${g.id}')">حذف</button>`)}</span>`).join('')||'لا أفواج بعد.'}</div>
+  <h3>إضافة تلميذ(ة)</h3>
+  <div class="grid g2">
+    <div><label class="f">اللقب</label><input type="text" id="npLast" placeholder="اللقب"></div>
+    <div><label class="f">الاسم</label><input type="text" id="npFirst" placeholder="الاسم"></div>
+    <div><label class="f">تاريخ الميلاد</label><input type="date" id="npBirth"></div>
+    <div><label class="f">مكان الميلاد</label><input type="text" id="npBirthPlace" placeholder="مكان الميلاد"></div>
+    <div><label class="f">الرقم التعريفي المدرسي</label><input type="text" id="npNid" placeholder="الرقم التعريفي"></div>
+    <div><label class="f">الفوج</label><select id="npGroup">${DB.groups.map(g=>`<option value="${g.id}">${esc(g.name)}</option>`).join('')}</select></div>
+  </div>
+  <div class="row" style="margin-top:12px"><button class="btn" onclick="addPupil()">${ic('plus')} إضافة التلميذ(ة)</button>
+  <button class="btn ghost" onclick="importPupilsCSV()">استيراد من ملف CSV (لقب،اسم،تاريخ الميلاد،مكان الميلاد،الرقم التعريفي،الفوج)</button>
+  <input type="file" id="csvFile" accept=".csv,text/csv" class="hidden" onchange="handleCSV(this)"></div>
+  <h3>قائمة التلاميذ (${DB.pupils.length})</h3>
+  <div style="overflow-x:auto"><table><thead><tr><th>اللقب والاسم</th><th>تاريخ الميلاد</th><th>مكان الميلاد</th><th>الرقم التعريفي</th><th>الفوج</th><th>إجراءات</th></tr></thead><tbody>
+  ${DB.pupils.map(p=>`<tr><td class="name">${esc(p.last)} ${esc(p.first)}</td><td>${esc(p.birth||'—')}</td><td>${esc(p.birthPlace||'—')}</td><td>${esc(p.nid||'—')}</td><td>${esc(groupName(p.group))}</td>
+  <td><button class="btn small ghost" onclick="editPupil('${p.id}')">${ic('edit')} تعديل</button> <button class="btn small danger" onclick="delPupil('${p.id}')">${ic('trash')} حذف</button></td></tr>`).join('')}
+  </tbody></table></div></div>
+  <div class="card" id="editPupilCard" style="display:none"><h3>${ic('edit')} تعديل بيانات التلميذ(ة)</h3><div id="editPupilForm"></div></div>`;
+}
+function guardBtn(html){return (SESSION&&SESSION.guest)?'':html}
+function addGroup(){if(!guardEdit())return;const n=$('#newGroup').value.trim();if(!n){toast('اكتب اسم الفوج أولًا');return}DB.groups.push({id:uid(),name:n});save();showPage('pupils');toast('تمت إضافة الفوج')}
+function delGroup(id){if(!guardEdit())return;if(DB.pupils.some(p=>p.group===id)){toast('لا يمكن حذف فوج فيه تلاميذ — انقلهم أو احذفهم أولًا');return}if(!confirm('حذف هذا الفوج؟'))return;DB.groups=DB.groups.filter(g=>g.id!==id);save();showPage('pupils')}
+function addPupil(){
+  if(!guardEdit())return;
+  const last=$('#npLast').value.trim(),first=$('#npFirst').value.trim();
+  if(!last||!first){toast('اللقب والاسم إجباريان');return}
+  DB.pupils.push({id:uid(),group:$('#npGroup').value,last,first,birth:$('#npBirth').value,birthPlace:$('#npBirthPlace').value.trim(),nid:$('#npNid').value.trim(),absences:{1:0,2:0,3:0}});
+  save();showPage('pupils');toast('تمت إضافة التلميذ(ة)');
+}
+function delPupil(id){if(!guardEdit())return;const p=pupilById(id);if(!p)return;if(!confirm('حذف '+p.last+' '+p.first+' مع كل تقييماته؟'))return;DB.pupils=DB.pupils.filter(x=>x.id!==id);delete DB.evals[id];save();showPage('pupils');toast('تم الحذف')}
+function editPupil(id){
+  if(!guardEdit())return;const p=pupilById(id);if(!p)return;
+  const c=$('#editPupilCard');c.style.display='block';
+  $('#editPupilForm').innerHTML=`<div class="grid g2">
+   <div><label class="f">اللقب</label><input type="text" id="epLast" value="${esc(p.last)}"></div>
+   <div><label class="f">الاسم</label><input type="text" id="epFirst" value="${esc(p.first)}"></div>
+   <div><label class="f">تاريخ الميلاد</label><input type="date" id="epBirth" value="${esc(p.birth||'')}"></div>
+   <div><label class="f">مكان الميلاد</label><input type="text" id="epBirthPlace" value="${esc(p.birthPlace||'')}"></div>
+   <div><label class="f">الرقم التعريفي المدرسي</label><input type="text" id="epNid" value="${esc(p.nid||'')}"></div>
+   <div><label class="f">الفوج</label><select id="epGroup">${DB.groups.map(g=>`<option value="${g.id}" ${g.id===p.group?'selected':''}>${esc(g.name)}</option>`).join('')}</select></div>
+   <div><label class="f">عدد الغيابات — الفصل الأول</label><input type="number" min="0" id="epAbs1" value="${p.absences?.[1]||0}"></div>
+   <div><label class="f">عدد الغيابات — الفصل الثاني</label><input type="number" min="0" id="epAbs2" value="${p.absences?.[2]||0}"></div>
+   <div><label class="f">عدد الغيابات — الفصل الثالث</label><input type="number" min="0" id="epAbs3" value="${p.absences?.[3]||0}"></div>
+  </div><div class="row" style="margin-top:12px"><button class="btn" onclick="saveEditPupil('${p.id}')">حفظ التعديلات</button></div>`;
+  c.scrollIntoView({behavior:'smooth'});
+}
+function saveEditPupil(id){
+  const p=pupilById(id);if(!p)return;
+  p.last=$('#epLast').value.trim();p.first=$('#epFirst').value.trim();p.birth=$('#epBirth').value;p.birthPlace=$('#epBirthPlace').value.trim();p.nid=$('#epNid').value.trim();p.group=$('#epGroup').value;
+  p.absences={1:+$('#epAbs1').value||0,2:+$('#epAbs2').value||0,3:+$('#epAbs3').value||0};
+  save();showPage('pupils');toast('تم حفظ التعديلات');
+}
+function importPupilsCSV(){if(!guardEdit())return;$('#csvFile').click()}
+function handleCSV(inp){
+  const f=inp.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=()=>{
+    const lines=String(r.result).split(/\r?\n/).filter(l=>l.trim());
+    let ok=0,bad=0;
+    lines.forEach(l=>{
+      const c=l.split(',').map(x=>x.trim());
+      if(c.length<2){bad++;return}
+      let g=DB.groups.find(g=>g.name===c[5]);
+      if(!g&&c[5]){g={id:uid(),name:c[5]};DB.groups.push(g)}
+      DB.pupils.push({id:uid(),group:g?g.id:(DB.groups[0]?.id||''),last:c[0],first:c[1],birth:c[2]||'',birthPlace:c[3]||'',nid:c[4]||'',absences:{1:0,2:0,3:0}});
+      ok++;
+    });
+    save();showPage('pupils');toast(`تم استيراد ${ok} تلميذ(ة)${bad?` — ${bad} سطر مرفوض`:''}`);
+  };
+  r.readAsText(f,'UTF-8');
+}
+</script>
+<script>
+"use strict";
+/* ================= مستويات التحكم ================= */
+function setTerm(t){DB.selected.term=t;save();showPage('levels')}
+function setGroupLevels(g){DB.selected.group=g;const list=DB.pupils.filter(p=>p.group===g);DB.selected.pupil=list[0]?.id||null;save();showPage('levels')}
+function setPupilLevels(id){DB.selected.pupil=id;save();showPage('levels')}
+function renderLevels(el){
+  const t=DB.selected.term,p=pupilById(DB.selected.pupil);
+  el.innerHTML=`
+  <div class="card"><h2>${ic('levels')} مستويات التحكم — السنة الأولى ابتدائي</h2>
+  <p class="desc">التقدير الآلي: أ=4، ب=3، ج=2، د=1 — المتوسط ≥3.5 ← أ، ≥2.5 ← ب، ≥1.5 ← ج، وإلا د. ويمكن تجاوز التقدير الآلي يدويًا لكل مادة. عدد المؤشرات المتحققة = المؤشرات المقدَّرة بـ أ أو ب، ويُقارَن بنطاقات الملحق الرسمي.</p>
+  ${termTabs(t,'setTerm')}
+  <div class="row" style="margin-top:12px">
+    <div><label class="f">الفوج</label><select onchange="setGroupLevels(this.value)">${DB.groups.map(g=>`<option value="${g.id}" ${g.id===DB.selected.group?'selected':''}>${esc(g.name)}</option>`).join('')}</select></div>
+    <div><label class="f">التلميذ(ة)</label>${pupilSelectHTML('lvlPupil','setPupilLevels')}</div>
+  </div></div>
+  ${!p?'<div class="card"><p>لا يوجد تلميذ في هذا الفوج بعد — أضف تلاميذ من قسم «التلاميذ والأفواج».</p></div>':SUBJECT_KEYS.map(k=>subjectCard(p,t,k)).join('')}
+  <div class="card"><h2>${ic('book')} ملاحظات منهجية من الملحق الرسمي</h2>
+  ${METHOD_NOTES.map((n,i)=>`<div class="note-card"><b>${i+1}.</b> ${esc(n)}</div>`).join('')}</div>
+  <div class="card"><h2>${ic('edit')} محرر المؤشرات</h2>
+  <p class="desc">عدّل مؤشرات أي مادة في أي فصل، أو عدّل النطاقات. التعديلات محلية وتُحفظ مع النسخ الاحتياطي. زر «استعادة الرسمي» يعيد نصوص الملحق للفصل الأول وفقرات الكفاءات للفصلين الثاني والثالث.</p>
+  <div class="row">
+    <div><label class="f">الفصل</label><select id="edTerm">${TERMS.map(x=>`<option value="${x}" ${x===t?'selected':''}>${TERM_NAMES[x]}</option>`).join('')}</select></div>
+    <div><label class="f">المادة</label><select id="edSubj">${SUBJECT_KEYS.map(k=>`<option value="${k}">${esc(OFFICIAL[t][k].name)}</option>`).join('')}</select></div>
+    <div style="align-self:flex-end"><button class="btn" onclick="openEditor()">فتح المحرر</button>
+    <button class="btn warn" onclick="restoreOfficial()">${ic('refresh')} استعادة الرسمي</button></div>
+  </div><div id="editorBox" style="margin-top:12px"></div></div>`;
+}
+function subjectCard(p,t,k){
+  const s=getIndicators(t,k),ev=getEval(p.id,t,k),r=getRanges(t,k);
+  const ach=achievedCount(p.id,t,k),auto=autoLevel(p.id,t,k),fin=finalLevel(p.id,t,k);
+  const rangeLvl=levelFromCount(ach,r);
+  return `<div class="card"><div class="subj-head"><div><h3 style="margin:0">${esc(s.name)}</h3><div class="para">${esc(s.para)}</div><span class="badge gold">${esc(s.badge)}</span></div>
+  <div style="text-align:left"><div>التقدير الآلي: ${auto?`<span class="pill ${auto.toLowerCase()}">${auto} — ${LEVEL_NAMES[auto]}</span>`:'<span class="pill none">—</span>'}</div>
+  <div style="margin-top:6px"><label style="font-size:.85rem;font-weight:700">تجاوز يدوي: </label><select onchange="setOverride('${p.id}',${t},'${k}',this.value)" ${SESSION&&SESSION.guest?'disabled':''}>
+  <option value="">— آلي —</option>${LEVELS.map(l=>`<option value="${l}" ${ev.override===l?'selected':''}>${l} — ${LEVEL_NAMES[l]}</option>`).join('')}</select></div>
+  <div style="margin-top:6px">التقدير النهائي: ${fin?`<span class="pill ${fin.toLowerCase()}">${fin}</span>`:'<span class="pill none">—</span>'}</div></div></div>
+  <div class="range-line">حسب الملحق: ${rangeText(r)} &nbsp;|&nbsp; عدد المؤشرات المتحققة (أ أو ب): <b>${ach}/${s.ind.length}</b> &nbsp;|&nbsp; المستوى حسب العدد: <b>${rangeLvl} — ${LEVEL_NAMES[rangeLvl]}</b>${auto&&rangeLvl!==auto?' &nbsp;|&nbsp; <span class="badge red">اختلاف بين المتوسط والعدد — راجع التجاوز اليدوي</span>':''}</div>
+  ${s.ind.map((txt,i)=>`<div class="ind-row"><span class="txt">${i+1}. ${esc(txt)}</span><span class="lvl-btns">${LEVELS.map(l=>`<button class="${ev.ind[i]===l?'on-'+l.toLowerCase():''}" onclick="setInd('${p.id}',${t},'${k}',${i},'${l}')" ${SESSION&&SESSION.guest?'disabled':''}>${l}</button>`).join('')}</span></div>`).join('')}
+  <label class="f">ملاحظة المادة</label>
+  <div class="row"><input type="text" id="note-${k}" value="${esc(ev.note||'')}" placeholder="ملاحظة وصفية..." ${SESSION&&SESSION.guest?'disabled':''}>
+  <button class="btn ghost small" onclick="suggestNote('${p.id}',${t},'${k}')">اقتراح تلقائي</button>
+  <button class="btn small" onclick="saveNote('${p.id}',${t},'${k}')">حفظ الملاحظة</button></div></div>`;
+}
+function setInd(pid,t,k,i,l){if(!guardEdit())return;const ev=getEval(pid,t,k);ev.ind[i]=ev.ind[i]===l?null:l;save();showPage('levels')}
+function setOverride(pid,t,k,v){if(!guardEdit())return;getEval(pid,t,k).override=v||null;save();showPage('levels');toast('تم حفظ التجاوز اليدوي')}
+function suggestNote(pid,t,k){const f=finalLevel(pid,t,k)||'د';const inp=$('#note-'+k);if(inp)inp.value=NOTE_SUGGESTIONS[f];toast('تم اقتراح ملاحظة حسب التقدير '+f)}
+function saveNote(pid,t,k){if(!guardEdit())return;getEval(pid,t,k).note=$('#note-'+k).value;save();toast('تم حفظ الملاحظة')}
+function openEditor(){
+  if(!guardEdit())return;
+  const t=+$('#edTerm').value,k=$('#edSubj').value,s=getIndicators(t,k),r=getRanges(t,k);
+  $('#editorBox').innerHTML=`<h3>${esc(s.name)} — ${TERM_NAMES[t]}</h3>
+  <label class="f">فقرة مستوى التحكم</label><textarea id="edPara" rows="2">${esc(s.para)}</textarea>
+  <label class="f">المؤشرات (مؤشر في كل سطر)</label><textarea id="edInd" rows="8">${esc(s.ind.join('\n'))}</textarea>
+  <label class="f">النطاقات (أقصى، مقبول، جزئي، محدود) — صيغة: min-max لكل مستوى، مفصولة بفاصلة منقوطة. مثال: 8-9;5-7;3-4;0-2 — اترك مستوى فارغًا إن لم يوجد</label>
+  <input type="text" id="edRanges" value="${[r.a,r.b,r.c,r.d].map(x=>x?x[0]+'-'+x[1]:'').join(';')}">
+  <div class="row" style="margin-top:10px"><button class="btn" onclick="saveEditor(${t},'${k}')">حفظ تعديلات المؤشرات</button>
+  <button class="btn ghost" onclick="addIndRow()">إضافة مؤشر فارغ</button></div>`;
+}
+function addIndRow(){const ta=$('#edInd');ta.value=ta.value+(ta.value.endsWith('\n')?'':'\n')+'مؤشر جديد.';ta.focus()}
+function parseRange(str){
+  if(!str.trim())return null;const m=str.trim().match(/^(\d+)\s*-\s*(\d+)$/);if(!m)return null;return [+m[1],+m[2]];
+}
+function saveEditor(t,k){
+  const para=$('#edPara').value.trim();
+  const ind=$('#edInd').value.split('\n').map(x=>x.trim()).filter(Boolean);
+  if(!ind.length){toast('أضف مؤشرًا واحدًا على الأقل');return}
+  const parts=$('#edRanges').value.split(';');
+  const ranges={a:parseRange(parts[0]||''),b:parseRange(parts[1]||''),c:parseRange(parts[2]||''),d:parseRange(parts[3]||'')};
+  const old=getIndicators(t,k);
+  /* هجرة التقييمات بمطابقة النص: نفس النص يحتفظ بتقييمه */
+  DB.pupils.forEach(p=>{
+    const ev=getEval(p.id,t,k);const ni={};
+    ind.forEach((txt,ni2)=>{const oi=old.ind.indexOf(txt);if(oi>=0&&ev.ind[oi])ni[ni2]=ev.ind[oi]});
+    ev.ind=ni;
+  });
+  DB.indicators[t][k]={...old,para,ind,ranges};
+  save();showPage('levels');toast('تم حفظ المؤشرات — التقييمات المطابقة بالنص محفوظة، والجديدة بلا تقييم');
+}
+function restoreOfficial(){
+  if(!guardEdit())return;
+  if(!confirm('استعادة النصوص الرسمية لكل المواد والفصول؟ (تُهاجَر التقييمات بمطابقة النص)'))return;
+  const old=DB.indicators;
+  DB.indicators=JSON.parse(JSON.stringify(OFFICIAL));
+  DB.pupils.forEach(p=>TERMS.forEach(t=>SUBJECT_KEYS.forEach(k=>{
+    const ev=getEval(p.id,t,k);const ni={};
+    DB.indicators[t][k].ind.forEach((txt,ni2)=>{const oi=old[t][k].ind.indexOf(txt);if(oi>=0&&ev.ind[oi])ni[ni2]=ev.ind[oi]});
+    ev.ind=ni;
+  })));
+  save();showPage('levels');toast('تمت استعادة النصوص الرسمية');
+}
+/* ================= بنك الكشوف الفصلية ================= */
+let bankQuery='',bankTerm=1;
+function setBankTerm(t){bankTerm=t;showPage('bank')}
+function renderBank(el){
+  const q=bankQuery.trim();
+  const list=DB.pupils.filter(p=>{
+    if(!q)return true;
+    const hay=(p.last+' '+p.first+' '+(p.nid||'')).toLowerCase();
+    return hay.includes(q.toLowerCase());
+  });
+  el.innerHTML=`
+  <div class="card"><h2>${ic('bank')} بنك الكشوف الفصلية — السنة الأولى فقط</h2>
+  <p class="desc">ابحث بالاسم أو بالرقم التعريفي المدرسي — نصًا أو صوتًا. لكل تلميذ: تعديل، حذف، وطباعة كشفه الرسمي.</p>
+  ${termTabs(bankTerm,'setBankTerm')}
+  <div class="row" style="margin-top:12px">
+    <div style="flex:2"><label class="f">بحث نصي</label><input type="text" id="bankSearch" placeholder="الاسم أو الرقم التعريفي المدرسي..." value="${esc(bankQuery)}" oninput="bankQuery=this.value;renderBankLive()"></div>
+    <div style="align-self:flex-end"><button class="btn warn" id="bankMicBtn" onclick="bankVoiceSearch()">${ic('mic')} بحث صوتي</button></div>
+  </div>
+  <div id="bankResults" style="margin-top:12px">${bankRows(list)}</div></div>`;
+}
+function renderBankLive(){const q=bankQuery.trim();const list=DB.pupils.filter(p=>!q||(p.last+' '+p.first+' '+(p.nid||'')).toLowerCase().includes(q.toLowerCase()));const r=$('#bankResults');if(r)r.innerHTML=bankRows(list)}
+function bankRows(list){
+  if(!list.length)return '<p>لا نتائج مطابقة.</p>';
+  return `<div style="overflow-x:auto"><table><thead><tr><th>التلميذ(ة)</th><th>الفوج</th><th>الرقم التعريفي</th><th>الحالة (${TERM_NAMES[bankTerm]})</th><th>إجراءات</th></tr></thead><tbody>
+  ${list.map(p=>{const done=SUBJECT_KEYS.filter(k=>subjectFilled(p.id,bankTerm,k)).length;
+   return `<tr><td class="name">${esc(p.last)} ${esc(p.first)}</td><td>${esc(groupName(p.group))}</td><td>${esc(p.nid||'—')}</td>
+   <td>${done}/6 مواد مملوءة</td>
+   <td><button class="btn small ghost" onclick="DB.selected.pupil='${p.id}';DB.selected.term=${bankTerm};DB.selected.group='${p.group}';save();showPage('levels')">${ic('edit')} تعديل التقييم</button>
+   <button class="btn small" onclick="printReport('${p.id}',${bankTerm})">${ic('printer')} طباعة الكشف</button>
+   <button class="btn small danger" onclick="delPupil('${p.id}');showPage('bank')">${ic('trash')} حذف</button></td></tr>`}).join('')}
+  </tbody></table></div>
+  <div class="row" style="margin-top:12px"><button class="btn" onclick="printAllGroup(${bankTerm})">${ic('printer')} طباعة كشوف الفوج المحدد (${TERM_NAMES[bankTerm]})</button>
+  <button class="btn ghost" onclick="printAllPupils(${bankTerm})">${ic('printer')} طباعة كشوف كل التلاميذ</button></div>`;
+}
+function bankVoiceSearch(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){toast('المتصفح لا يدعم التعرّف الصوتي — جرّب Chrome على الهاتف');return}
+  const r=new SR();r.lang='ar-DZ';r.interimResults=false;
+  const btn=$('#bankMicBtn');btn.innerHTML='<span class="mic-live">●</span> استمع... تكلّم الآن';
+  r.onresult=e=>{const txt=e.results[0][0].transcript;bankQuery=txt;const inp=$('#bankSearch');if(inp)inp.value=txt;renderBankLive();toast('سُمع: '+txt)};
+  r.onerror=e=>toast('خطأ في التعرّف الصوتي: '+e.error);
+  r.onend=()=>{btn.innerHTML=ic('mic')+' بحث صوتي'};
+  try{r.start()}catch(e){toast('تعذر بدء الميكروفون')}
+}
+/* ================= الكشف الرسمي ================= */
+function reportHTML(p,t){
+  const s=DB.school;
+  const rows=SUBJECT_KEYS.map(k=>{
+    const sub=getIndicators(t,k),fin=finalLevel(p.id,t,k);
+    return `<tr><td style="font-weight:800">${esc(sub.name)}</td><td class="para">${esc(sub.para)}</td>
+    ${LEVELS.map(l=>`<td class="mark">${fin===l?'✗':''}</td>`).join('')}</tr>`;
+  }).join('');
+  return `<div class="report ${DB.print.twoPerPage?'a5':''}">
+  <h4>الجمهورية الجزائرية الديمقراطية الشعبية<br>وزارة التربية الوطنية<br>مديرية التربية لولاية: ${esc(s.wilaya)}<br>مدرسة: ${esc(s.school)}</h4>
+  <div><span class="r-title">كشف مستويات التحكم</span></div>
+  <div style="font-weight:900;font-size:13pt">${TERM_NAMES[t]} — السنة الدراسية ${esc(s.year)}</div>
+  <div class="r-meta"><span>اللقب: ${esc(p.last)}</span><span>الاسم: ${esc(p.first)}</span><span>تاريخ ومكان الميلاد: ${esc(p.birth||'')} — ${esc(p.birthPlace||'')}</span><span>القسم: السنة الأولى ابتدائي</span><span>الفوج: ${esc(groupName(p.group))}</span></div>
+  <table><thead><tr><th style="width:20%">المواد</th><th>مستويات التحكم</th><th>أ</th><th>ب</th><th>ج</th><th>د</th></tr></thead><tbody>${rows}</tbody></table>
+  <div class="r-rows"><span>عدد الغيابات: ${p.absences?.[t]??0}</span><span>أستاذ اللغة العربية: ${esc(s.teacherAr||'........................')}</span><span>أستاذ التربية البدنية: ${esc(s.teacherPe||'........................')}</span></div>
+  <div class="r-foot">التقديرات: أ: تحكم أقصى &nbsp; / &nbsp; ب: تحكم مقبول &nbsp; / &nbsp; ج: تحكم جزئي &nbsp; / &nbsp; د: تحكم أدنى</div>
+  </div>`;
+}
+function doPrint(html){
+  const pa=$('#printArea');pa.innerHTML=html;
+  document.body.classList.toggle('a5print',DB.print.twoPerPage);
+  setTimeout(()=>window.print(),80);
+}
+function printReport(pid,t){const p=pupilById(pid);if(!p)return;doPrint(reportHTML(p,t))}
+function printAllGroup(t){const list=DB.pupils.filter(p=>p.group===DB.selected.group);if(!list.length){toast('لا تلاميذ في هذا الفوج');return}doPrint(list.map(p=>reportHTML(p,t)).join(''))}
+function printAllPupils(t){if(!DB.pupils.length){toast('لا تلاميذ بعد');return}doPrint(DB.pupils.map(p=>reportHTML(p,t)).join(''))}
+function renderReportPage(el){
+  const t=DB.selected.term,p=pupilById(DB.selected.pupil);
+  el.innerHTML=`
+  <div class="card"><h2>${ic('file')} الكشف الرسمي — «كشف مستويات التحكم»</h2>
+  <p class="desc">النموذج الوزاري حرفيًا: الترويسة الرسمية، جدول المواد بفقرات الكفاءات، والتقديرات أ/ب/ج/د — <b>دون شعار في الأعلى ودون توقيع في الأسفل</b>، كما في النموذج الرسمي.</p>
+  ${termTabs(t,'setReportTerm')}
+  <div class="row" style="margin-top:12px">
+    <div><label class="f">الفوج</label><select onchange="setGroupLevels(this.value);showPage('report')">${DB.groups.map(g=>`<option value="${g.id}" ${g.id===DB.selected.group?'selected':''}>${esc(g.name)}</option>`).join('')}</select></div>
+    <div><label class="f">التلميذ(ة)</label>${pupilSelectHTML('repPupil','setReportPupil')}</div>
+  </div>
+  <h3>${ic('printer')} خيارات الطباعة</h3>
+  <div class="row">
+    <div><label class="f">حجم الورقة</label><select id="printSize" onchange="DB.print.size=this.value;DB.print.twoPerPage=this.value==='A5';save()"><option value="A4" ${DB.print.size==='A4'?'selected':''}>A4</option><option value="A5" ${DB.print.size==='A5'?'selected':''}>A5 (148×210 مم)</option></select></div>
+    <div><label class="f">صفحتان في ورقة</label><select onchange="DB.print.twoPerPage=this.value==='1';save()"><option value="0" ${!DB.print.twoPerPage?'selected':''}>لا — صفحة لكل تلميذ</option><option value="1" ${DB.print.twoPerPage?'selected':''}>نعم — A5 حرفيًا 148×210 مم</option></select></div>
+  </div>
+  <p class="desc">الطباعة بلا صفحات فارغة: كل تلميذ في صفحة، وملء ذكي للورقة. في وضع «صفحتان في ورقة» يكون الكشف بمقاس A5 حرفيًا 148×210 مم.</p>
+  <div class="row">
+    <button class="btn" onclick="printReport(DB.selected.pupil,DB.selected.term)" ${!p?'disabled':''}>${ic('printer')} طباعة هذا الكشف</button>
+    <button class="btn ghost" onclick="printAllGroup(DB.selected.term)">${ic('printer')} طباعة كشوف الفوج</button>
+    <button class="btn ghost" onclick="printAllPupils(DB.selected.term)">${ic('printer')} طباعة كل الكشوف</button>
+  </div></div>
+  ${p?`<div class="card"><h3>معاينة الكشف</h3><div style="border:1px solid var(--border);border-radius:12px;overflow:hidden">${reportHTML(p,t)}</div></div>`:'<div class="card"><p>اختر تلميذًا لمعاينة كشفه.</p></div>'}`;
+}
+function setReportTerm(t){DB.selected.term=t;save();showPage('report')}
+function setReportPupil(id){DB.selected.pupil=id;save();showPage('report')}
+</script>
+<script>
+"use strict";
+/* ================= الملء الصوتي وتشخيص الصوت ================= */
+let voiceLog=[];
+function vlog(msg){voiceLog.unshift(new Date().toLocaleTimeString('ar-DZ')+' — '+msg);voiceLog=voiceLog.slice(0,20);const ul=$('#diagLog');if(ul)ul.innerHTML=voiceLog.map(m=>`<li>${esc(m)}</li>`).join('')}
+function renderVoice(el){
+  const SR=!!(window.SpeechRecognition||window.webkitSpeechRecognition);
+  const mr=!!(window.MediaRecorder&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia);
+  el.innerHTML=`
+  <div class="card"><h2>${ic('mic')} الملء الصوتي للمؤشرات</h2>
+  <p class="desc">قُل مثلًا: «المؤشر ثلاثة أ» أو «ثلاثة ب» — يفهم النظام رقم المؤشر والتقدير (أ/ب/ج/د) ويملأه للتلميذ المحدد. يعمل بالتعرّف الصوتي المباشر، مع بديل التسجيل عبر Gemini عند تعذّره.</p>
+  <div class="row">
+    <div><label class="f">الفصل</label><select onchange="DB.selected.term=+this.value;save();showPage('voice')">${TERMS.map(x=>`<option value="${x}" ${x===DB.selected.term?'selected':''}>${TERM_NAMES[x]}</option>`).join('')}</select></div>
+    <div><label class="f">الفوج</label><select onchange="setGroupLevels(this.value);showPage('voice')">${DB.groups.map(g=>`<option value="${g.id}" ${g.id===DB.selected.group?'selected':''}>${esc(g.name)}</option>`).join('')}</select></div>
+    <div><label class="f">التلميذ(ة)</label>${pupilSelectHTML('voicePupil','setVoicePupil')}</div>
+    <div><label class="f">المادة</label><select id="voiceSubj">${SUBJECT_KEYS.map(k=>`<option value="${k}">${esc(OFFICIAL[DB.selected.term][k].name)}</option>`).join('')}</select></div>
+  </div>
+  <div class="row" style="margin-top:12px">
+    <button class="btn warn" id="voiceStartBtn" onclick="startVoiceFill()">${ic('mic')} بدء الملء الصوتي المباشر</button>
+    <button class="btn" id="geminiRecBtn" onclick="toggleGeminiRec()">${ic('mic')} تسجيل صوتي يُفسَّره Gemini</button>
+    <span id="voiceStatus" style="font-weight:800"></span>
+  </div>
+  <p class="desc" id="voiceHeard" style="margin-top:10px">آخر ما سُمع: —</p>
+  <div id="voiceResult"></div></div>
+  <div class="card"><h2>${ic('activity')} لوحة «تشخيص الصوت»</h2>
+  <ul class="diag">
+    <li>التعرّف الصوتي المباشر (Web Speech): <b>${SR?'متوفر في هذا المتصفح':'غير متوفر — استخدم Chrome'}</b></li>
+    <li>تسجيل MediaRecorder: <b>${mr?'متوفر':'غير متوفر'}</b></li>
+    <li>إذن الميكروفون: <b id="micPerm">لم يُختبر بعد</b> <button class="btn small ghost" onclick="testMic()">اختبار الإذن</button></li>
+    <li>اللغة المستعملة: <b>ar-DZ (مع بديل ar-SA)</b></li>
+    <li>الأصوات العربية المثبتة (للقراءة الصوتية): <b id="arVoices">—</b></li>
+    <li>مفتاح Gemini للبديل الصوتي: <b>${geminiKey()?'محفوظ على الجهاز':'غير مدخل — أدخله من قسم مساعد Gemini'}</b></li>
+  </ul>
+  <h3>سجل التشخيص</h3>
+  <ul class="diag" id="diagLog">${voiceLog.map(m=>`<li>${esc(m)}</li>`).join('')||'<li>لا أحداث بعد.</li>'}</ul></div>`;
+  loadArVoices();
+}
+function setVoicePupil(id){DB.selected.pupil=id;save();showPage('voice')}
+function loadArVoices(){
+  const show=()=>{
+    const v=speechSynthesis?speechSynthesis.getVoices().filter(v=>/^ar/i.test(v.lang)):[];
+    const el=$('#arVoices');if(el)el.textContent=v.length?v.map(x=>x.name+' ('+x.lang+')').join('، '):'لا توجد أصوات عربية مثبتة — القراءة الصوتية قد تستعمل صوتًا غير عربي، فلا تُستخدم إلا بعد تثبيت صوت عربي';
+  };
+  if(window.speechSynthesis){speechSynthesis.onvoiceschanged=show;show()}
+}
+async function testMic(){
+  try{const s=await navigator.mediaDevices.getUserMedia({audio:true});s.getTracks().forEach(t=>t.stop());const el=$('#micPerm');if(el)el.textContent='مسموح';vlog('إذن الميكروفون: مسموح');toast('الميكروفون يعمل')}
+  catch(e){const el=$('#micPerm');if(el)el.textContent='مرفوض أو غير متاح ('+e.name+')';vlog('إذن الميكروفون فشل: '+e.name);toast('تعذر الوصول إلى الميكروفون — تحقق من الإذن')}
+}
+const AR_NUM={'واحد':1,'اثنان':2,'اثنين':2,'ثلاثة':3,'أربعة':4,'خمسة':5,'ستة':6,'سبعة':7,'ثمانية':8,'تسعة':9,'عشرة':10,'الأول':1,'الثاني':2,'الثالث':3,'الرابع':4,'الخامس':5,'السادس':6,'السابع':7,'الثامن':8,'التاسع':9,'العاشر':10};
+function parseVoiceCommand(txt){
+  const t=txt.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).trim();
+  let level=null;
+  if(/(^|\s)(أ|الف|ا)\b/.test(t)||t.includes('ألف')&&false)level='أ';
+  const mL=t.match(/(أ|ب|ج|د)\s*$/);
+  if(mL)level=mL[1];
+  if(!level){if(/أقصى/.test(t))level='أ';else if(/مقبول/.test(t))level='ب';else if(/جزئي/.test(t))level='ج';else if(/أدنى|محدود/.test(t))level='د'}
+  let num=null;const mN=t.match(/(\d+)/);if(mN)num=+mN[1];
+  if(!num){for(const k in AR_NUM){if(t.includes(k)){num=AR_NUM[k];break}}}
+  return {num,level};
+}
+function applyVoiceFill(txt){
+  const {num,level}=parseVoiceCommand(txt);
+  const st=$('#voiceStatus'),heard=$('#voiceHeard');
+  if(heard)heard.textContent='آخر ما سُمع: «'+txt+'»';
+  vlog('سُمع: «'+txt+'» → مؤشر '+(num??'؟')+' تقدير '+(level||'؟'));
+  const pid=DB.selected.pupil,k=$('#voiceSubj')?.value||'ar',t=DB.selected.term;
+  const s=getIndicators(t,k);
+  if(!num||!level||num<1||num>s.ind.length){
+    if(st)st.textContent='لم أفهم: قل رقم المؤشر ثم التقدير، مثال: «ثلاثة أ».';
+    return;
+  }
+  if(!guardEdit())return;
+  getEval(pid,t,k).ind[num-1]=level;save();
+  const res=$('#voiceResult');
+  if(res)res.innerHTML=`<div class="note-card" style="margin-top:10px"><b>تم الملء:</b> ${esc(s.name)} — المؤشر ${num}: «${esc(s.ind[num-1])}» ← <b>${level}</b> (${LEVEL_NAMES[level]})</div>`;
+  if(st)st.textContent='تم الملء بنجاح.';
+  toast('تم ملء المؤشر '+num+' بالتقدير '+level);
+}
+function startVoiceFill(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){toast('المتصفح لا يدعم التعرّف الصوتي — استخدم بديل Gemini بالتسجيل');return}
+  const r=new SR();r.lang='ar-DZ';r.interimResults=true;r.continuous=true;
+  const btn=$('#voiceStartBtn'),st=$('#voiceStatus');
+  btn.innerHTML='<span class="mic-live">●</span> أستمع... اضغط للإيقاف';if(st)st.textContent='أستمع... قل رقم المؤشر والتقدير.';
+  let stopped=false;
+  btn.onclick=()=>{stopped=true;try{r.stop()}catch(e){}btn.innerHTML=ic('mic')+' بدء الملء الصوتي المباشر';btn.onclick=startVoiceFill;if(st)st.textContent='توقف الاستماع.'};
+  r.onresult=e=>{
+    const last=e.results[e.results.length-1];
+    if(last.isFinal){applyVoiceFill(last[0].transcript)}
+    else{const h=$('#voiceHeard');if(h)h.textContent='أسمع الآن: «'+last[0].transcript+'»'}
+  };
+  r.onerror=e=>{vlog('خطأ التعرّف: '+e.error);if(st)st.textContent='خطأ: '+e.error+' — جرّب بديل Gemini.';if(e.error==='not-allowed')toast('اسمح بالميكروفون أولًا')};
+  r.onend=()=>{if(!stopped){btn.innerHTML=ic('mic')+' بدء الملء الصوتي المباشر';btn.onclick=startVoiceFill}};
+  try{r.start()}catch(e){toast('تعذر بدء التعرّف الصوتي')}
+}
+/* ---- بديل Gemini الصوتي ---- */
+let mediaRec=null,recChunks=[],recording=false;
+async function toggleGeminiRec(){
+  if(recording){try{mediaRec.stop()}catch(e){}return}
+  if(!geminiKey()){toast('أدخل مفتاح Gemini أولًا من قسم مساعد Gemini');showPage('ai');return}
+  try{
+    const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    recChunks=[];mediaRec=new MediaRecorder(stream);
+    mediaRec.ondataavailable=e=>{if(e.data.size)recChunks.push(e.data)};
+    mediaRec.onstop=()=>{stream.getTracks().forEach(t=>t.stop());recording=false;const b=$('#geminiRecBtn');if(b)b.innerHTML=ic('mic')+' تسجيل صوتي يُفسَّره Gemini';sendAudioToGemini(new Blob(recChunks,{type:mediaRec.mimeType||'audio/webm'}))};
+    mediaRec.start();recording=true;
+    const b=$('#geminiRecBtn');if(b)b.innerHTML='<span class="mic-live">●</span> يُسجَّل... اضغط للإيقاف';
+    const st=$('#voiceStatus');if(st)st.textContent='يُسجَّل صوتك... قل رقم المؤشر والتقدير، ثم أوقف التسجيل.';
+    vlog('بدأ تسجيل Gemini الصوتي');
+  }catch(e){toast('تعذر الوصول إلى الميكروفون: '+e.name);vlog('فشل تسجيل Gemini: '+e.name)}
+}
+async function sendAudioToGemini(blob){
+  const st=$('#voiceStatus');if(st)st.textContent='أرسل التسجيل إلى Gemini للتفسير...';
+  const buf=await blob.arrayBuffer();
+  const bytes=new Uint8Array(buf.slice(0,Math.min(buf.byteLength,900000)));
+  let bin='';const CH=8192;
+  for(let i=0;i<bytes.length;i+=CH){bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+CH))}
+  const b64=btoa(bin);
+  const mime=blob.type||'audio/webm';
+  const k=$('#voiceSubj')?.value||'ar',t=DB.selected.term,s=getIndicators(t,k);
+  const prompt='أنت تفسّر أمرًا صوتيًا بالعربية من معلم سنة أولى ابتدائي. المؤشرات المتاحة في مادة '+s.name+' ('+TERM_NAMES[t]+'):\n'+s.ind.map((x,i)=>(i+1)+'. '+x).join('\n')+'\nأعد JSON فقط بهذا الشكل: {"indicator": رقم المؤشر (1-'+s.ind.length+'), "level": "أ" أو "ب" أو "ج" أو "د"}. إن لم تفهم الأمر أعد {"indicator": null, "level": null}.';
+  try{
+    const res=await geminiCall([{role:'user',parts:[{text:prompt},{inlineData:{mimeType:mime,data:b64}}]}]);
+    const txt=res?.candidates?.[0]?.content?.parts?.map(p=>p.text||'').join('')||'';
+    const m=txt.match(/\{[^}]*\}/);
+    if(!m)throw new Error('لم يفهم Gemini الأمر');
+    const j=JSON.parse(m[0]);
+    if(!j.indicator||!j.level){if(st)st.textContent='لم يفهم Gemini الأمر الصوتي — أعد المحاولة.';return}
+    if(!guardEdit())return;
+    getEval(DB.selected.pupil,t,k).ind[j.indicator-1]=j.level;save();
+    if(st)st.textContent='فسّره Gemini: المؤشر '+j.indicator+' ← '+j.level;
+    const res2=$('#voiceResult');if(res2)res2.innerHTML=`<div class="note-card" style="margin-top:10px"><b>فسّره Gemini:</b> المؤشر ${j.indicator} ← <b>${j.level}</b> (${LEVEL_NAMES[j.level]})</div>`;
+    vlog('Gemini فسّر الصوت: مؤشر '+j.indicator+' تقدير '+j.level);
+    toast('تم الملء عبر Gemini');
+  }catch(e){if(st)st.textContent='خطأ في تفسير Gemini: '+e.message;vlog('خطأ Gemini الصوتي: '+e.message);toast('تعذر التفسير عبر Gemini: '+e.message)}
+}
+/* ================= Gemini ================= */
+function geminiKey(){try{return localStorage.getItem(LS_GEMINI)||''}catch(e){return''}}
+function saveGeminiKey(v){try{if(v)localStorage.setItem(LS_GEMINI,v);else localStorage.removeItem(LS_GEMINI)}catch(e){}}
+async function geminiCall(contents,timeoutMs=30000){
+  const key=geminiKey();if(!key)throw new Error('لم يُدخل مفتاح Gemini بعد');
+  const models=['gemini-3.8-flash','gemini-3.5-flash-lite'];
+  let lastErr=null;
+  for(const model of models){
+    const ctrl=new AbortController();const to=setTimeout(()=>ctrl.abort(),timeoutMs);
+    try{
+      const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+model+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify({contents}),signal:ctrl.signal});
+      clearTimeout(to);
+      if(!r.ok){lastErr=new Error('HTTP '+r.status+' للنموذج '+model);if([404,429,500,502,503].includes(r.status))continue;throw lastErr}
+      return await r.json();
+    }catch(e){clearTimeout(to);lastErr=e;if(e.name==='AbortError'){lastErr=new Error('انتهت المهلة (30 ثانية) للنموذج '+model)}continue}
+  }
+  throw lastErr||new Error('تعذر الاتصال بـ Gemini');
+}
+function renderAI(el){
+  const p=pupilById(DB.selected.pupil);
+  el.innerHTML=`
+  <div class="card"><h2>${ic('key')} مفتاح Gemini</h2>
+  <p class="desc">المفتاح يُحفظ على جهازك فقط، ويُرسل في الترويسة <span class="kbd">x-goog-api-key</span> فقط (لا في الرابط ولا Bearer)، ويُستثنى من النسخ الاحتياطية. النماذج: gemini-3.8-flash ثم gemini-3.5-flash-lite عند 404/429/500/502/503 أو المهلة (30 ثانية).</p>
+  <label class="f">مفتاح Gemini API</label>
+  <input type="password" id="gemKey" value="${esc(geminiKey())}" placeholder="AIza..." autocomplete="off">
+  <div class="row" style="margin-top:10px">
+    <button class="btn" onclick="saveGeminiKey($('#gemKey').value.trim());toast('تم حفظ المفتاح على الجهاز')">حفظ المفتاح</button>
+    <button class="btn ghost" onclick="testGemini()">اختبار الاتصال</button>
+    <button class="btn danger ghost" onclick="saveGeminiKey('');$('#gemKey').value='';toast('تم حذف المفتاح')">حذف المفتاح</button>
+  </div><p id="gemTest" style="font-weight:800;margin-top:10px"></p></div>
+  <div class="card"><h2>${ic('spark')} مساعد Gemini — اقتراح الملاحظات والتقديرات</h2>
+  <p class="desc">يقرأ المساعد تقييمات التلميذ المحدد في كل المواد والفصول، ويقترح ملاحظات وصفية وتقديرات. <b>لا يُطبَّق أي اقتراح إلا بعد موافقتك.</b></p>
+  <div class="row">
+    <div><label class="f">الفصل</label><select onchange="DB.selected.term=+this.value;save();showPage('ai')">${TERMS.map(x=>`<option value="${x}" ${x===DB.selected.term?'selected':''}>${TERM_NAMES[x]}</option>`).join('')}</select></div>
+    <div><label class="f">التلميذ(ة)</label>${pupilSelectHTML('aiPupil','setAiPupil')}</div>
+  </div>
+  ${p?`<p style="margin-top:10px">التلميذ(ة): <b>${esc(p.last)} ${esc(p.first)}</b> — ${TERM_NAMES[DB.selected.term]} — التقديرات الحالية: ${SUBJECT_KEYS.map(k=>esc(getIndicators(DB.selected.term,k).name)+': '+(finalLevel(p.id,DB.selected.term,k)||'—')).join('، ')}</p>`:''}
+  <div class="row" style="margin-top:10px"><button class="btn" onclick="askGemini()" ${p?'':'disabled'}>${ic('spark')} اقتراح ملاحظات وتقديرات</button></div>
+  <div id="aiOut" style="margin-top:12px"></div></div>`;
+}
+function setAiPupil(id){DB.selected.pupil=id;save();showPage('ai')}
+async function testGemini(){
+  const el=$('#gemTest');if(el)el.textContent='جارٍ اختبار الاتصال...';
+  try{
+    const r=await geminiCall([{role:'user',parts:[{text:'أجب بكلمة واحدة فقط: متصل'}]}]);
+    const txt=r?.candidates?.[0]?.content?.parts?.map(p=>p.text||'').join('')||'';
+    if(el)el.textContent='الاتصال ناجح — رد Gemini: '+txt.trim();toast('اختبار الاتصال ناجح');
+  }catch(e){if(el)el.textContent='فشل الاختبار: '+e.message;toast('فشل اختبار الاتصال: '+e.message)}
+}
+async function askGemini(){
+  const out=$('#aiOut');const p=pupilById(DB.selected.pupil);if(!p)return;
+  const t=DB.selected.term;
+  const summary=SUBJECT_KEYS.map(k=>{
+    const s=getIndicators(t,k),ev=getEval(p.id,t,k),fin=finalLevel(p.id,t,k);
+    return s.name+': التقدير '+(fin||'غير مقيَّم')+' — المؤشرات المتحققة '+achievedCount(p.id,t,k)+'/'+s.ind.length+' — الملاحظة الحالية: '+(ev.note||'لا شيء');
+  }).join('\n');
+  out.innerHTML='<p>جارٍ التفكير...</p>';
+  try{
+    const r=await geminiCall([{role:'user',parts:[{text:'أنت مساعد معلم سنة أولى ابتدائي في الجزائر. التلميذ(ة): '+p.last+' '+p.first+'، '+TERM_NAMES[t]+'، السنة الدراسية '+DB.school.year+'.\nتقييماته:\n'+summary+'\nاقترح لكل مادة: (1) ملاحظة وصفية قصيرة بالعربية مناسبة لكشف مستويات التحكم، (2) تأكيد التقدير أو تعديله مع سبب موجز. اكتب بصيغة قائمة واضحة حسب المادة. لا تذكر أنك ذكاء اصطناعي.'}]}]);
+    const txt=r?.candidates?.[0]?.content?.parts?.map(x=>x.text||'').join('')||'لا رد.';
+    out.innerHTML=`<div class="note-card"><div style="white-space:pre-wrap">${esc(txt)}</div>
+    <div class="row" style="margin-top:10px"><button class="btn small" onclick="applyAiNotes()">تطبيق الملاحظات المقترحة على المواد (بعد مراجعتك)</button></div>
+    <p class="desc">التطبيق يضع نص الاقتراح كملاحظة أولية لكل مادة — راجعها وعدّلها من قسم «مستويات التحكم» قبل الطباعة.</p></div>`;
+    out._aiText=txt;
+  }catch(e){out.innerHTML='<p style="color:var(--danger);font-weight:700">خطأ: '+esc(e.message)+'</p>'}
+}
+function applyAiNotes(){
+  const out=$('#aiOut');const txt=out._aiText||'';if(!txt){toast('لا اقتراح بعد');return}
+  if(!guardEdit())return;
+  const t=DB.selected.term,pid=DB.selected.pupil;
+  SUBJECT_KEYS.forEach(k=>{
+    const name=getIndicators(t,k).name;
+    const idx=txt.indexOf(name);
+    if(idx>=0){const seg=txt.slice(idx,idx+400).split('\n').slice(0,3).join(' ').trim();getEval(pid,t,k).note=seg}
+  });
+  save();toast('تم تطبيق الملاحظات كمسودة — راجعها في قسم مستويات التحكم');
+}
+/* ================= الإعدادات والنسخ الاحتياطي ================= */
+function renderSettings(el){
+  el.innerHTML=`
+  <div class="card"><h2>${ic('settings')} الإعدادات والنسخ الاحتياطي</h2>
+  <div class="grid g2">
+    <div><label class="f">ولاية مديرية التربية</label><input type="text" id="setWilaya" value="${esc(DB.school.wilaya)}"></div>
+    <div><label class="f">المدرسة</label><input type="text" id="setSchool" value="${esc(DB.school.school)}"></div>
+    <div><label class="f">السنة الدراسية</label><input type="text" id="setYear" value="${esc(DB.school.year)}"></div>
+    <div><label class="f">أستاذ اللغة العربية (يظهر في الكشف)</label><input type="text" id="setTeacherAr" value="${esc(DB.school.teacherAr||'')}"></div>
+    <div><label class="f">أستاذ التربية البدنية (يظهر في الكشف)</label><input type="text" id="setTeacherPe" value="${esc(DB.school.teacherPe||'')}"></div>
+  </div>
+  <div class="row" style="margin-top:12px"><button class="btn" onclick="saveSchoolSettings()">حفظ بيانات المدرسة</button>
+  <button class="btn ghost" onclick="toggleTheme()">تبديل الوضع النهاري / الليلي</button></div>
+  <h3>${ic('download')} النسخ الاحتياطي</h3>
+  <p class="desc">النسخة الاحتياطية تشمل التلاميذ والأفواج والتقييمات والمؤشرات المعدَّلة وبيانات المدرسة. <b>مفتاح Gemini مستثنى منها دائمًا</b> ويبقى على جهازك فقط.</p>
+  <div class="row">
+    <button class="btn" onclick="exportBackup()">${ic('download')} تصدير نسخة احتياطية (JSON)</button>
+    <button class="btn ghost" onclick="$('#importFile').click()">استيراد نسخة احتياطية</button>
+    <input type="file" id="importFile" accept=".json,application/json" class="hidden" onchange="importBackup(this)">
+    <button class="btn warn" onclick="downloadHTML()">${ic('download')} تنزيل نسخة HTML من المنصة</button>
+  </div>
+  <h3>منطقة الخطر</h3>
+  <div class="row"><button class="btn danger" onclick="resetDemo()">إعادة تعيين المنصة إلى البيانات التجريبية (مثال)</button></div>
+  <p class="desc">إعادة التعيين تحذف كل بياناتك المحلية. صدّر نسخة احتياطية أولًا إن أردت الاحتفاظ بها.</p></div>`;
+}
+function saveSchoolSettings(){
+  DB.school.wilaya=$('#setWilaya').value.trim();DB.school.school=$('#setSchool').value.trim();DB.school.year=$('#setYear').value.trim();
+  DB.school.teacherAr=$('#setTeacherAr').value.trim();DB.school.teacherPe=$('#setTeacherPe').value.trim();
+  save();toast('تم حفظ بيانات المدرسة');
+}
+function downloadBlob(name,content,type){
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+function exportBackup(){downloadBlob('sana-oula-backup-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(DB,null,2),'application/json');toast('تم تصدير النسخة الاحتياطية (بدون مفتاح Gemini)')}
+function importBackup(inp){
+  const f=inp.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.pupils||!d.indicators)throw new Error('ملف غير صالح');DB=d;save();showPage('dashboard');toast('تم استيراد النسخة الاحتياطية')}catch(e){toast('ملف النسخة الاحتياطية غير صالح: '+e.message)}};
+  r.readAsText(f,'UTF-8');
+}
+function downloadHTML(){
+  const html='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+  downloadBlob('sana-oula-ghloudj-youssef.html',html,'text/html');toast('تم تنزيل نسخة HTML من المنصة');
+}
+function resetDemo(){if(!guardEdit())return;if(!confirm('إعادة تعيين كل البيانات إلى البيانات التجريبية؟'))return;DB=demoData();save();showPage('dashboard');toast('تمت إعادة التعيين')}
+/* ================= التشغيل ================= */
+(function init(){
+  const th=localStorage.getItem('sanaOulaY1.theme');
+  if(th==='dark'){document.documentElement.setAttribute('data-theme','dark')}
+  const saved=localStorage.getItem(LS_SESSION);
+  if(saved){try{SESSION=JSON.parse(saved);if(SESSION&&SESSION.user){$('#loginScreen').classList.add('hidden');$('#app').classList.remove('hidden');buildNav();showPage('dashboard');updateUserChip();return}}catch(e){}}
+  if(document.documentElement.getAttribute('data-theme')==='dark')$('#themeBtn')&&($('#themeBtn').textContent='الوضع النهاري');
+})();
+</script>
+</body>
+</html>
